@@ -1,0 +1,34 @@
+name: Learning tag tests
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'scripts/**'
+      - 'tests/**'
+      - 'curriculum.json'
+      - 'github-learning.json'
+      - '.github/workflows/learning-tags.yml'
+  pull_request:
+    paths:
+      - 'scripts/**'
+      - 'tests/**'
+      - 'curriculum.json'
+      - 'github-learning.json'
+      - '.github/workflows/learning-tags.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  integration:
+    strategy:
+      matrix:
+        os: [windows-latest, ubuntu-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Tag integration tests
+        shell: pwsh
+        run: ./tests/Test-LearningTags.ps1
+      - name: GitHub synchronization integration tests
+        shell: pwsh
+        run: ./tests/Test-LearningGitHub.ps1

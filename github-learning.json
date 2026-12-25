@@ -1,0 +1,170 @@
+{
+  "schemaVersion": 1,
+  "repository": "CagriCatik/databricks-brick-by-brick",
+  "project": {
+    "number": 4,
+    "url": "https://github.com/users/CagriCatik/projects/4"
+  },
+  "chapters": [
+    {
+      "name": "01-data-engineering-foundations",
+      "issue": 1,
+      "milestone": 1
+    },
+    {
+      "name": "02-azure-cloud-foundations",
+      "issue": 2,
+      "milestone": 1
+    },
+    {
+      "name": "03-azure-databricks-platform",
+      "issue": 3,
+      "milestone": 1
+    },
+    {
+      "name": "04-databricks-compute",
+      "issue": 4,
+      "milestone": 1
+    },
+    {
+      "name": "05-notebooks-and-development",
+      "issue": 5,
+      "milestone": 1
+    },
+    {
+      "name": "06-python-for-data-engineering",
+      "issue": 6,
+      "milestone": 1
+    },
+    {
+      "name": "07-apache-spark-fundamentals",
+      "issue": 7,
+      "milestone": 2
+    },
+    {
+      "name": "08-pyspark-dataframe-api",
+      "issue": 8,
+      "milestone": 2
+    },
+    {
+      "name": "09-sql-and-spark-sql",
+      "issue": 9,
+      "milestone": 2
+    },
+    {
+      "name": "10-advanced-spark-processing",
+      "issue": 10,
+      "milestone": 2
+    },
+    {
+      "name": "11-data-modelling",
+      "issue": 11,
+      "milestone": 3
+    },
+    {
+      "name": "12-data-lakehouse-architecture",
+      "issue": 12,
+      "milestone": 3
+    },
+    {
+      "name": "13-delta-lake",
+      "issue": 13,
+      "milestone": 3
+    },
+    {
+      "name": "14-unity-catalog",
+      "issue": 14,
+      "milestone": 3
+    },
+    {
+      "name": "15-cloud-storage-and-connectivity",
+      "issue": 15,
+      "milestone": 3
+    },
+    {
+      "name": "16-data-ingestion",
+      "issue": 16,
+      "milestone": 4
+    },
+    {
+      "name": "17-bronze-layer",
+      "issue": 17,
+      "milestone": 4
+    },
+    {
+      "name": "18-silver-layer",
+      "issue": 18,
+      "milestone": 4
+    },
+    {
+      "name": "19-gold-layer",
+      "issue": 19,
+      "milestone": 4
+    },
+    {
+      "name": "20-incremental-data-processing",
+      "issue": 20,
+      "milestone": 5
+    },
+    {
+      "name": "21-streaming-data-processing",
+      "issue": 21,
+      "milestone": 5
+    },
+    {
+      "name": "22-data-quality-and-reliability",
+      "issue": 22,
+      "milestone": 5
+    },
+    {
+      "name": "23-lakeflow-declarative-pipelines",
+      "issue": 23,
+      "milestone": 5
+    },
+    {
+      "name": "24-lakeflow-jobs-and-orchestration",
+      "issue": 24,
+      "milestone": 5
+    },
+    {
+      "name": "25-performance-and-optimization",
+      "issue": 25,
+      "milestone": 6
+    },
+    {
+      "name": "26-governance-and-security",
+      "issue": 26,
+      "milestone": 6
+    },
+    {
+      "name": "27-data-engineering-testing",
+      "issue": 27,
+      "milestone": 6
+    },
+    {
+      "name": "28-infrastructure-as-code",
+      "issue": 28,
+      "milestone": 7
+    },
+    {
+      "name": "29-cicd-and-deployment",
+      "issue": 29,
+      "milestone": 7
+    },
+    {
+      "name": "30-production-engineering",
+      "issue": 30,
+      "milestone": 7
+    },
+    {
+      "name": "31-databricks-sql-and-analytics",
+      "issue": 31,
+      "milestone": 8
+    },
+    {
+      "name": "32-machine-learning-and-ai",
+      "issue": 32,
+      "milestone": 8
+    }
+  ]
+}

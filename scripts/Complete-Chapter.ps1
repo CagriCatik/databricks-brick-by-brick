@@ -3,7 +3,8 @@
 param(
     [Parameter(Mandatory)]
     [ValidateRange(1, 32)]
-    [int]$Chapter
+    [int]$Chapter,
+    [switch]$SkipGitHubSync
 )
 
 Set-StrictMode -Version Latest
@@ -56,3 +57,15 @@ if (-not $verified.ContainsKey($ref) -or -not $verified.ContainsKey("$ref^{}") -
     throw 'Push could not be verified. Inspect remote and local tags before retrying.'
 }
 Write-Host "Recorded $tag at $head."
+
+# A tag is an immutable learning milestone; a failed issue sync is recoverable separately.
+if (-not $SkipGitHubSync) {
+    $mapping = @(Invoke-LearningGit $repo @('ls-tree', '--name-only', 'HEAD', '--', 'github-learning.json'))
+    if ($mapping.Count -gt 0) {
+        try {
+            & (Join-Path $PSScriptRoot 'Sync-LearningGitHub.ps1') -Chapter $Chapter -Confirm:$false
+        } catch {
+            throw "Tag $tag was published and verified, but GitHub sync failed. Do not recreate the tag. Run Sync-LearningGitHub.ps1 -Chapter $Chapter after resolving the error. $($_.Exception.Message)"
+        }
+    }
+}

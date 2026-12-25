@@ -8,6 +8,8 @@ Import-Module (Join-Path $PSScriptRoot 'LearningTags.psm1') -Force
 $repo = Split-Path -Parent $PSScriptRoot
 
 $catalog = @(Get-LearningChapterCatalog $repo)
+Import-Module (Join-Path $PSScriptRoot 'LearningGitHub.psm1') -Force
+$config = Get-LearningGitHubConfig $repo $catalog -Optional
 $remoteTags = Get-LearningRemoteTags $repo
 $rows = @(
     foreach ($entry in $catalog) {
@@ -24,6 +26,7 @@ $rows = @(
                 $status = 'Invalid (lightweight)'
             }
         }
+        $mapping = if ($null -ne $config) { $config.chapters | Where-Object { $_.name -ceq $entry.Name } }
         [pscustomobject]@{
             Number = $entry.Number
             Chapter = $entry.Name
@@ -31,6 +34,8 @@ $rows = @(
             Status = $status
             Tag = $entry.Tag
             Commit = $commit
+            Issue = if ($null -ne $mapping) { $mapping.issue } else { $null }
+            Milestone = if ($null -ne $mapping) { $mapping.milestone } else { $null }
         }
     }
 )
@@ -49,6 +54,6 @@ $report = [pscustomobject]@{
 }
 
 if ($AsObject) { return $report }
-$rows | Format-Table Number, Chapter, Status -AutoSize
+$rows | Format-Table Number, Chapter, Status, Issue, Milestone -AutoSize
 Write-Host ("Completed: {0}/{1} ({2}%) | In progress: {3} | Planned: {4} | Invalid: {5}" -f
     $report.Completed, $report.Total, $report.Percent, $report.InProgress, $report.Planned, $report.Invalid)

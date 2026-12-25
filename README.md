@@ -129,3 +129,13 @@ zensical build --clean  # build the static site into ./site
 npx markdownlint-cli2
 python learning/migration/validate_learning.py all
 ```
+
+
+## Learning planning and progress
+
+- [Learning Roadmap project](https://github.com/users/CagriCatik/projects/4) — 32 chapter issues on the board.
+- [Milestones](https://github.com/CagriCatik/databricks-brick-by-brick/milestones) — eight learning phases.
+- [Chapter-based tags and GitHub synchronization](README.tag-strategy.md) — workflow, configuration, commands, and tests.
+- [Curriculum](curriculum.json) — canonical chapter definitions; [GitHub mapping](github-learning.json) — actual issue and milestone numbers.
+
+Never close a chapter issue or move it to Done as a substitute for its verified completion tag.

@@ -161,3 +161,63 @@ main, exact annotated tag, duplicate prevention, lightweight tags,
 local-only tags and retry, and remote tags missing a corresponding chapter.
 The Bash smoke test validates Git and manifest plumbing independently.
 No extra PowerShell modules are required.
+
+
+## GitHub planning and synchronization
+
+The [Learning Roadmap](https://github.com/users/CagriCatik/projects/4) contains all 32 chapter issues, grouped into eight [milestones](https://github.com/CagriCatik/databricks-brick-by-brick/milestones). The project uses Todo (Planned), In Progress, Review and Done (Completed). Move work to In Progress/Review yourself; the Item closed workflow moves completed issues to Done automatically. Auto-close issue and issue-status sync are disabled so dragging a card does not close its issue.
+
+`github-learning.json` maps each manifest chapter to the actual GitHub issue and milestone IDs. Do not change the chapter marker in the issue description. Git tags are the canonical completion record; GitHub issues and project items are planning views, not independent evidence of completion.
+
+| Phase | Chapters | Milestone |
+| --- | --- | --- |
+| Data Engineering & Cloud Foundations | 01–06 | 1 |
+| Spark & Distributed Processing | 07–10 | 2 |
+| Lakehouse Architecture & Governance | 11–15 | 3 |
+| Data Ingestion & Medallion Architecture | 16–19 | 4 |
+| Advanced Pipelines & Orchestration | 20–24 | 5 |
+| Performance, Security & Testing | 25–27 | 6 |
+| DevOps & Production Engineering | 28–30 | 7 |
+| Analytics & Machine Learning | 31–32 | 8 |
+
+### Local authentication (once)
+
+Install the official GitHub CLI if missing and authenticate using your own account. Do not commit credentials or tokens.
+
+```powershell
+gh auth login --hostname github.com --web
+gh auth status --hostname github.com
+```
+
+The account must have write access to issues in this repository. No project API token is needed because the project workflow observes issue closure.
+
+### Complete and sync
+
+```powershell
+git switch main
+git pull --ff-only origin main
+# Commit and push your reviewed learning material first.
+pwsh -NoProfile -ExecutionPolicy Bypass -File ./scripts/Complete-Chapter.ps1 -Chapter 1
+```
+
+The command creates and verifies the remote annotated tag, then closes the mapped issue only after checking the tag's commit is in main and includes the chapter directory. It verifies the issue number, canonical marker, milestone, and closure state. GitHub then updates the project status and milestone percentage. Review the issue checklist before completion. The script does not judge mastery or automatically check checklist items.
+
+If the tag push succeeds but API sync fails, the tag remains published. Do not recreate it. Correct the authentication or mapping problem and rerun:
+
+```powershell
+pwsh -NoProfile -ExecutionPolicy Bypass -File ./scripts/Sync-LearningGitHub.ps1 -Chapter 1
+# Preview all eligible closes, then reconcile (no new tags).
+pwsh -NoProfile -ExecutionPolicy Bypass -File ./scripts/Sync-LearningGitHub.ps1 -WhatIf
+pwsh -NoProfile -ExecutionPolicy Bypass -File ./scripts/Sync-LearningGitHub.ps1
+```
+
+The sync is idempotent; already completed issues are not written again. It never reopens issues, moves tags, closes a planned chapter, or auto-closes a whole milestone. Close milestones manually once their assigned issues are complete. If a valid tag commit is missing locally, fetch tags with `git fetch origin --tags` and retry. `Complete-Chapter.ps1 -SkipGitHubSync` is an explicit opt-out; use the sync command later to reconcile. Progress output includes the issue and milestone numbers without requiring GitHub CLI.
+
+### Validation
+
+```powershell
+pwsh -NoProfile -ExecutionPolicy Bypass -File ./tests/Test-LearningTags.ps1
+pwsh -NoProfile -ExecutionPolicy Bypass -File ./tests/Test-LearningGitHub.ps1
+```
+
+Both test scripts use isolated temporary Git repositories. The second uses a mock GitHub API and verifies planned/missing tags, historical directory existence, mismatched issue or milestone, dry run and duplicate close protection. The Learning tag tests GitHub Actions workflow runs the tests on Windows and Ubuntu without closing any live issues.
