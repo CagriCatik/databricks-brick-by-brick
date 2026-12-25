@@ -16,6 +16,12 @@ The knowledge base is written for experienced software and data engineers refres
 
 The curriculum is structured into **32 sequential chapters** across **7 learning phases**. The numbering defines the recommended learning progression, whilst each chapter also serves as a self-contained technical reference.
 
+!!! info "Incremental Brick-by-Brick Repository"
+    Source code, practice labs, Databricks notebooks, and Git milestone scripts live in
+    [CagriCatik/databricks-brick-by-brick](https://github.com/CagriCatik/databricks-brick-by-brick). Chapters are added
+    under `learning/` progressively as each chapter is studied, validated, and sealed with an immutable `chapter/<slug>`
+    Git tag — planned chapter links below activate automatically as each new brick is laid.
+
 ```mermaid
 flowchart TD
     P1["Phase I: Platform and Engineering Foundations (Ch 01-06)"]
@@ -37,8 +43,9 @@ Cross-cutting engineering disciplines — **Governance and Security (Ch 26)**, *
 | -------------------------------------- | -------------------------------------------------------------------------------- |
 | [ROADMAP.md](ROADMAP.md)               | Role-based and goal-oriented learning paths referencing the 32 chapters          |
 | [CURRICULUM.md](CURRICULUM.md)         | Complete curriculum matrix with topics, prerequisites, difficulty, and outcomes  |
-| [PROGRESS.md](PROGRESS.md)             | Personal study tracker separating documentation availability from study evidence |
-| [CLI-CHEATSHEET.md](CLI-CHEATSHEET.md) | Compact Databricks CLI reference, including Free Edition limits                  |
+| [PROGRESS.md](PROGRESS.md)                                       | Personal study tracker separating documentation availability from study evidence |
+| [LOCAL-VS-DATABRICKS-WORKFLOW.md](LOCAL-VS-DATABRICKS-WORKFLOW.md) | Best practices for local development, VS Code live sync, and Databricks Connect  |
+| [CLI-CHEATSHEET.md](CLI-CHEATSHEET.md)                           | Compact Databricks CLI reference, including Free Edition limits                  |
 | [GLOSSARY.md](GLOSSARY.md)             | Alphabetical technical glossary linked to authoritative chapters                 |
 | [REFERENCES.md](REFERENCES.md)         | Central index of verified official technical documentation                       |
 
@@ -156,6 +163,9 @@ This knowledge base integrates with existing practical implementations in the re
 
 See [ROADMAP.md](ROADMAP.md) for seven structured study tracks (Databricks Fundamentals, Spark and SQL Refresher, Data Engineering Professional, Azure Databricks Platform Engineer, Production Data Engineer, Technical Interview Preparation, and Data Engineering for ML and AI).
 
-## Migration
+## Source Repository and Tagging Workflow
 
-The origin of the content, executed checks and known limits are documented in [migration/migration-report.md](migration/migration-report.md).
+All practice environments, runnable Databricks `.py` notebooks, Declarative Automation Bundle configurations
+(`databricks.yml`), and chapter-completion scripts are maintained in
+[CagriCatik/databricks-brick-by-brick](https://github.com/CagriCatik/databricks-brick-by-brick). See
+[Local-to-Databricks Development & Sync Best Practices](LOCAL-VS-DATABRICKS-WORKFLOW.md) for local and cloud setup.

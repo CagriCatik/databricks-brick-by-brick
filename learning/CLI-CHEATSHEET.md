@@ -2,7 +2,9 @@
 
 Compact reference for daily work with the Databricks CLI. Command names and options were checked against the built-in help of **version 1.33.0**; they were not run against a workspace. The examples work with Azure Databricks and Databricks Free Edition unless stated otherwise.
 
-Replace values in angle brackets, such as `<catalog>`. Never commit hosts, tokens or the file `~/.databrickscfg`.
+!!! warning "Protect workspace credentials"
+    Replace values in angle brackets, such as `<catalog>`. Never commit workspace hosts, tokens, or `~/.databrickscfg`
+    to Git.
 
 **Jump to:** [Setup](#setup-and-sign-in) · [Help and output](#help-output-and-profiles) · [Files](#files-and-volumes) · [Workspace](#notebooks-and-workspace-files) · [Unity Catalog](#unity-catalog) · [SQL](#sql-warehouses-and-queries) · [Jobs](#jobs) · [Pipelines](#pipelines) · [Bundles](#bundles) · [Secrets](#secrets) · [Free Edition](#free-edition) · [Problems](#common-problems)
 
@@ -46,7 +48,9 @@ Use only the host, for example `https://dbc-a1b2c3d4-5e6f.cloud.databricks.com` 
 | Change the default profile          | `databricks auth switch`           |
 | Remove a sign-in                    | `databricks auth logout <profile>` |
 
-`databricks auth token` prints a valid access token. Do not paste its output into chats, tickets or notebooks.
+!!! danger "Token exposure"
+    `databricks auth token` prints a live bearer access token to `stdout`. Never paste its output into chats, tickets,
+    or notebooks.
 
 ## Help, Output and Profiles
 
@@ -67,13 +71,17 @@ databricks jobs list --debug       # detailed log for troubleshooting
 
 To avoid typing the profile each time, set it for the current terminal:
 
-```bash
-export DATABRICKS_CONFIG_PROFILE=free        # Git Bash, macOS, Linux
-```
+=== "PowerShell"
 
-```powershell
-$env:DATABRICKS_CONFIG_PROFILE = "free"      # PowerShell
-```
+    ```powershell
+    $env:DATABRICKS_CONFIG_PROFILE = "free"
+    ```
+
+=== "Bash / WSL2 / macOS"
+
+    ```bash
+    export DATABRICKS_CONFIG_PROFILE=free
+    ```
 
 ## Files and Volumes
 
@@ -204,6 +212,7 @@ Declarative Automation Bundles (formerly Databricks Asset Bundles) are the prefe
 ```bash
 databricks bundle init default-python       # create a project from a template
 databricks bundle validate --target dev     # check the configuration
+databricks bundle sync --watch --target dev # mirror local saves live to dev workspace
 databricks bundle plan --target dev         # preview the changes
 databricks bundle deploy --target dev       # create or update resources
 databricks bundle run <resource-key> --target dev

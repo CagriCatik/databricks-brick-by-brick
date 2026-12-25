@@ -1,0 +1,26 @@
+# Declarative Automation Bundle configuration for databricks-brick-by-brick.
+# Docs: https://docs.databricks.com/dev-tools/bundles/index.html
+#
+# Workspace hosts and credentials intentionally live in ~/.databrickscfg
+# (configured via `databricks auth login --host https://<workspace-host> -p <profile>`),
+# never hardcoded in Git.
+
+bundle:
+  name: brick-by-brick
+
+sync:
+  exclude:
+    - .cache/**
+    - .git/**
+    - .github/**
+    - .venv/**
+    - "**/.venv/**"
+    - "**/__pycache__/**"
+    - scripts/**
+    - site/**
+    - tests/**
+
+targets:
+  dev:
+    mode: development
+    default: true

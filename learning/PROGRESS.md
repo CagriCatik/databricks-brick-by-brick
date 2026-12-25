@@ -1,6 +1,21 @@
+---
+hide:
+  - toc
+---
+
 # Learning Progress Tracker
 
-Use this tracker to separate **repository documentation readiness** from **personal learning completion**. Never tick personal study columns until you have actually studied the chapter, executed its examples, solved its exercises without peeking at solutions, and validated your understanding via `09-knowledge-check.md`.
+Use this tracker to separate **repository documentation readiness** from **personal learning completion**. Never mark
+personal study columns complete until you have studied the chapter, executed its examples, solved its exercises without
+peeking at solutions, and validated your understanding via `09-knowledge-check.md`.
+
+!!! tip "How to tick cells in Markdown tables"
+    Markdown only turns `[x]` / `[ ]` into checkboxes inside **bullet lists** (`- [x] item`), not inside table cells.
+    Inside the matrix below, copy one of these Zensical icons (or Unicode `✅` / `⏳` / `⬜`):
+
+    - `:lucide-square-check-big:` — Completed (:lucide-square-check-big:)
+    - `:lucide-clock:` — In progress (:lucide-clock:)
+    - `:lucide-square:` — Pending (:lucide-square:)
 
 ## Mastery Scoring Rubric
 
@@ -15,47 +30,50 @@ Retry any chapter scored below `2`.
 
 ## Chapter Progress Matrix
 
-| Ch  | Chapter                                                                         | Docs Ready | Theory Studied | Examples Executed | Exercises Completed | Knowledge Validated | Score (0–3) | Evidence / Notes |
-| --- | ------------------------------------------------------------------------------- | ---------- | -------------- | ----------------- | ------------------- | ------------------- | ----------- | ---------------- |
-| 01  | [Data Engineering Foundations](01-data-engineering-foundations/README.md)       | [x]        | [ ]            | [ ]               | [ ]                 | [ ]                 |             |                  |
-| 02  | [Azure Cloud Foundations](02-azure-cloud-foundations/README.md)                 | [x]        | [ ]            | [ ]               | [ ]                 | [ ]                 |             |                  |
-| 03  | [Azure Databricks Platform](03-azure-databricks-platform/README.md)             | [x]        | [ ]            | [ ]               | [ ]                 | [ ]                 |             |                  |
-| 04  | [Databricks Compute](04-databricks-compute/README.md)                           | [x]        | [ ]            | [ ]               | [ ]                 | [ ]                 |             |                  |
-| 05  | [Notebooks and Development](05-notebooks-and-development/README.md)             | [x]        | [ ]            | [ ]               | [ ]                 | [ ]                 |             |                  |
-| 06  | [Python for Data Engineering](06-python-for-data-engineering/README.md)         | [x]        | [ ]            | [ ]               | [ ]                 | [ ]                 |             |                  |
-| 07  | [Apache Spark Fundamentals](07-apache-spark-fundamentals/README.md)             | [x]        | [ ]            | [ ]               | [ ]                 | [ ]                 |             |                  |
-| 08  | [PySpark DataFrame API](08-pyspark-dataframe-api/README.md)                     | [x]        | [ ]            | [ ]               | [ ]                 | [ ]                 |             |                  |
-| 09  | [SQL and Spark SQL](09-sql-and-spark-sql/README.md)                             | [x]        | [ ]            | [ ]               | [ ]                 | [ ]                 |             |                  |
-| 10  | [Advanced Spark Processing](10-advanced-spark-processing/README.md)             | [x]        | [ ]            | [ ]               | [ ]                 | [ ]                 |             |                  |
-| 11  | [Data Modelling](11-data-modelling/README.md)                                   | [x]        | [ ]            | [ ]               | [ ]                 | [ ]                 |             |                  |
-| 12  | [Data Lakehouse Architecture](12-data-lakehouse-architecture/README.md)         | [x]        | [ ]            | [ ]               | [ ]                 | [ ]                 |             |                  |
-| 13  | [Delta Lake](13-delta-lake/README.md)                                           | [x]        | [ ]            | [ ]               | [ ]                 | [ ]                 |             |                  |
-| 14  | [Unity Catalog](14-unity-catalog/README.md)                                     | [x]        | [ ]            | [ ]               | [ ]                 | [ ]                 |             |                  |
-| 15  | [Cloud Storage and Connectivity](15-cloud-storage-and-connectivity/README.md)   | [x]        | [ ]            | [ ]               | [ ]                 | [ ]                 |             |                  |
-| 16  | [Data Ingestion](16-data-ingestion/README.md)                                   | [x]        | [ ]            | [ ]               | [ ]                 | [ ]                 |             |                  |
-| 17  | [Bronze Layer](17-bronze-layer/README.md)                                       | [x]        | [ ]            | [ ]               | [ ]                 | [ ]                 |             |                  |
-| 18  | [Silver Layer](18-silver-layer/README.md)                                       | [x]        | [ ]            | [ ]               | [ ]                 | [ ]                 |             |                  |
-| 19  | [Gold Layer](19-gold-layer/README.md)                                           | [x]        | [ ]            | [ ]               | [ ]                 | [ ]                 |             |                  |
-| 20  | [Incremental Data Processing](20-incremental-data-processing/README.md)         | [x]        | [ ]            | [ ]               | [ ]                 | [ ]                 |             |                  |
-| 21  | [Streaming Data Processing](21-streaming-data-processing/README.md)             | [x]        | [ ]            | [ ]               | [ ]                 | [ ]                 |             |                  |
-| 22  | [Data Quality and Reliability](22-data-quality-and-reliability/README.md)       | [x]        | [ ]            | [ ]               | [ ]                 | [ ]                 |             |                  |
-| 23  | [Lakeflow Declarative Pipelines](23-lakeflow-declarative-pipelines/README.md)   | [x]        | [ ]            | [ ]               | [ ]                 | [ ]                 |             |                  |
-| 24  | [Lakeflow Jobs and Orchestration](24-lakeflow-jobs-and-orchestration/README.md) | [x]        | [ ]            | [ ]               | [ ]                 | [ ]                 |             |                  |
-| 25  | [Performance and Optimization](25-performance-and-optimization/README.md)       | [x]        | [ ]            | [ ]               | [ ]                 | [ ]                 |             |                  |
-| 26  | [Governance and Security](26-governance-and-security/README.md)                 | [x]        | [ ]            | [ ]               | [ ]                 | [ ]                 |             |                  |
-| 27  | [Data Engineering Testing](27-data-engineering-testing/README.md)               | [x]        | [ ]            | [ ]               | [ ]                 | [ ]                 |             |                  |
-| 28  | [Infrastructure as Code](28-infrastructure-as-code/README.md)                   | [x]        | [ ]            | [ ]               | [ ]                 | [ ]                 |             |                  |
-| 29  | [CI/CD and Deployment](29-cicd-and-deployment/README.md)                        | [x]        | [ ]            | [ ]               | [ ]                 | [ ]                 |             |                  |
-| 30  | [Production Engineering](30-production-engineering/README.md)                   | [x]        | [ ]            | [ ]               | [ ]                 | [ ]                 |             |                  |
-| 31  | [Databricks SQL and Analytics](31-databricks-sql-and-analytics/README.md)       | [x]        | [ ]            | [ ]               | [ ]                 | [ ]                 |             |                  |
-| 32  | [Machine Learning and AI](32-machine-learning-and-ai/README.md)                 | [x]        | [ ]            | [ ]               | [ ]                 | [ ]                 |             |                  |
+| Ch | Chapter | Docs Ready | Theory Studied | Examples Executed | Exercises Completed | Knowledge Validated | Score (0–3) | Evidence / Notes |
+| :---: | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :--- |
+| 01 | [Data Engineering Foundations](01-data-engineering-foundations/README.md) | :lucide-square-check-big: | :lucide-square: | :lucide-square: | :lucide-square: | :lucide-square: | | |
+| 02 | Azure Cloud Foundations | :lucide-square: | :lucide-square: | :lucide-square: | :lucide-square: | :lucide-square: | | |
+| 03 | Azure Databricks Platform | :lucide-square: | :lucide-square: | :lucide-square: | :lucide-square: | :lucide-square: | | |
+| 04 | Databricks Compute | :lucide-square: | :lucide-square: | :lucide-square: | :lucide-square: | :lucide-square: | | |
+| 05 | Notebooks and Development | :lucide-square: | :lucide-square: | :lucide-square: | :lucide-square: | :lucide-square: | | |
+| 06 | Python for Data Engineering | :lucide-square: | :lucide-square: | :lucide-square: | :lucide-square: | :lucide-square: | | |
+| 07 | Apache Spark Fundamentals | :lucide-square: | :lucide-square: | :lucide-square: | :lucide-square: | :lucide-square: | | |
+| 08 | PySpark DataFrame API | :lucide-square: | :lucide-square: | :lucide-square: | :lucide-square: | :lucide-square: | | |
+| 09 | SQL and Spark SQL | :lucide-square: | :lucide-square: | :lucide-square: | :lucide-square: | :lucide-square: | | |
+| 10 | Advanced Spark Processing | :lucide-square: | :lucide-square: | :lucide-square: | :lucide-square: | :lucide-square: | | |
+| 11 | Data Modelling | :lucide-square: | :lucide-square: | :lucide-square: | :lucide-square: | :lucide-square: | | |
+| 12 | Data Lakehouse Architecture | :lucide-square: | :lucide-square: | :lucide-square: | :lucide-square: | :lucide-square: | | |
+| 13 | Delta Lake | :lucide-square: | :lucide-square: | :lucide-square: | :lucide-square: | :lucide-square: | | |
+| 14 | Unity Catalog | :lucide-square: | :lucide-square: | :lucide-square: | :lucide-square: | :lucide-square: | | |
+| 15 | Cloud Storage and Connectivity | :lucide-square: | :lucide-square: | :lucide-square: | :lucide-square: | :lucide-square: | | |
+| 16 | Data Ingestion | :lucide-square: | :lucide-square: | :lucide-square: | :lucide-square: | :lucide-square: | | |
+| 17 | Bronze Layer | :lucide-square: | :lucide-square: | :lucide-square: | :lucide-square: | :lucide-square: | | |
+| 18 | Silver Layer | :lucide-square: | :lucide-square: | :lucide-square: | :lucide-square: | :lucide-square: | | |
+| 19 | Gold Layer | :lucide-square: | :lucide-square: | :lucide-square: | :lucide-square: | :lucide-square: | | |
+| 20 | Incremental Data Processing | :lucide-square: | :lucide-square: | :lucide-square: | :lucide-square: | :lucide-square: | | |
+| 21 | Streaming Data Processing | :lucide-square: | :lucide-square: | :lucide-square: | :lucide-square: | :lucide-square: | | |
+| 22 | Data Quality and Reliability | :lucide-square: | :lucide-square: | :lucide-square: | :lucide-square: | :lucide-square: | | |
+| 23 | Lakeflow Declarative Pipelines | :lucide-square: | :lucide-square: | :lucide-square: | :lucide-square: | :lucide-square: | | |
+| 24 | Lakeflow Jobs and Orchestration | :lucide-square: | :lucide-square: | :lucide-square: | :lucide-square: | :lucide-square: | | |
+| 25 | Performance and Optimization | :lucide-square: | :lucide-square: | :lucide-square: | :lucide-square: | :lucide-square: | | |
+| 26 | Governance and Security | :lucide-square: | :lucide-square: | :lucide-square: | :lucide-square: | :lucide-square: | | |
+| 27 | Data Engineering Testing | :lucide-square: | :lucide-square: | :lucide-square: | :lucide-square: | :lucide-square: | | |
+| 28 | Infrastructure as Code | :lucide-square: | :lucide-square: | :lucide-square: | :lucide-square: | :lucide-square: | | |
+| 29 | CI/CD and Deployment | :lucide-square: | :lucide-square: | :lucide-square: | :lucide-square: | :lucide-square: | | |
+| 30 | Production Engineering | :lucide-square: | :lucide-square: | :lucide-square: | :lucide-square: | :lucide-square: | | |
+| 31 | Databricks SQL and Analytics | :lucide-square: | :lucide-square: | :lucide-square: | :lucide-square: | :lucide-square: | | |
+| 32 | Machine Learning and AI | :lucide-square: | :lucide-square: | :lucide-square: | :lucide-square: | :lucide-square: | | |
 
 ## Practice and Capstone Milestones
 
-| Milestone                                                                               | Completed | Evidence / Command / Result | Notes |
-| --------------------------------------------------------------------------------------- | --------- | --------------------------- | ----- |
-| Local SQL lab suite (`../practice/sql/README.md`)                                       | [ ]       |                             |       |
-| Local PySpark lab suite (`../practice/EXERCISES.md`)                                    | [ ]       |                             |       |
-| Formula 1 Lakehouse end-to-end walkthrough (`../projects/formula1-lakehouse/README.md`) | [ ]       |                             |       |
-| Technical architecture & troubleshooting mock review 1                                  | [ ]       |                             |       |
-| Technical architecture & troubleshooting mock review 2                                  | [ ]       |                             |       |
+In bullet lists, native Markdown checkboxes (`- [x]` / `- [ ]`) work directly:
+
+- [ ] Tutorial 01 — Getting Started: Local DuckDB SQL, WSL2 PySpark 4.x, and Databricks Notebooks (`practice/01-getting-started/`)
+- [ ] Tutorial 02 — SQL Lab Suite (`practice/02-sql/`)
+- [ ] Tutorial 03 — PySpark DataFrame Lab Suite (`practice/03-pyspark/`)
+- [ ] Tutorial 04 — Spark in Depth (`practice/04-spark-in-depth/`)
+- [ ] Tutorial 05 — Azure Databricks Workspace Labs (`practice/05-databricks/`)
+- [ ] Tutorial 06 — Terraform Infrastructure as Code Labs (`practice/06-terraform/`)
+- [ ] Technical architecture & troubleshooting mock review 1
+- [ ] Technical architecture & troubleshooting mock review 2

@@ -1,0 +1,30 @@
+default_engine: duckdb
+
+engines:
+  duckdb:
+    database: ":memory:"
+    threads: 4
+  spark:
+    master: "local[2]"
+    app_name: "SQL Practice Lab"
+    log_level: ERROR
+    shuffle_partitions: 4
+
+paths:
+  queries: ../02-sql/examples
+
+output:
+  format: table
+  max_rows: 100
+  show_schema: true
+  show_execution_time: true
+  show_execution_plan: false
+
+# These files need a dialect or view that the default fixture does not supply.
+queries:
+  q107.sql:
+    engines: [spark]
+    reason: "Spark DATE_SUB(date, days) syntax"
+  controls.sql:
+    engines: []
+    reason: "Requires the separate reconciliation view created by the Spark lab L01"

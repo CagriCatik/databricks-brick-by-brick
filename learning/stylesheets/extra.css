@@ -1,0 +1,58 @@
+/* ==========================================================================
+   Custom layout & readability overrides for "Databricks — Brick by Brick"
+   Loaded via `extra_css = ["stylesheets/extra.css"]` in `zensical.toml`.
+   Note: Zensical sets root font-size to 125% (1rem = 20px on desktop).
+   Default `.md-grid` max-width is 61rem (1220px), which leaves only ~680px
+   between the two sidebars.
+   ========================================================================== */
+
+/* 1. Widen overall page container on desktop / widescreen monitors */
+.md-grid {
+  max-width: 86rem; /* ~1720px max container width (up from 61rem / 1220px) */
+}
+
+/* 2. Give the center article comfortable breathing room without feeling cramped */
+@media screen and (min-width: 76.25em) {
+  [dir="ltr"] .md-sidebar--primary:not([hidden]) ~ .md-content > .md-content__inner {
+    margin-left: 2rem;
+  }
+
+  [dir="ltr"] .md-sidebar--secondary:not([hidden]) ~ .md-content > .md-content__inner {
+    margin-right: 2rem;
+  }
+}
+
+/* 3. Center Mermaid diagrams and let wide tables use the full content column */
+.md-typeset .mermaid {
+  text-align: center;
+}
+
+.md-typeset__table {
+  width: 100%;
+}
+
+.md-typeset__table table:not([class]) {
+  display: table;
+  width: 100%;
+}
+
+/* 4. Status checkbox & progress icons inside Markdown tables */
+.md-typeset table svg.lucide-square-check-big,
+.md-typeset table svg.lucide-circle-check {
+  color: #22c55e;
+  width: 1.15rem;
+  height: 1.15rem;
+}
+
+.md-typeset table svg.lucide-clock {
+  color: #f59e0b;
+  width: 1.15rem;
+  height: 1.15rem;
+}
+
+.md-typeset table svg.lucide-square {
+  opacity: 0.35;
+  width: 1.1rem;
+  height: 1.1rem;
+}
+
