@@ -1,0 +1,55 @@
+# Zensical build output
+/site/
+
+# Python virtual environment
+.venv/
+venv/
+
+# Python caches
+__pycache__/
+*.py[cod]
+.cache/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.ipynb_checkpoints/
+.coverage
+htmlcov/
+
+# Node.js
+node_modules/
+
+# Secrets and local settings (example files stay tracked)
+.env
+.env.*
+!.env.example
+.databrickscfg
+*.pem
+
+# Databricks bundle state
+.databricks
+
+# Terraform (.terraform.lock.hcl stays tracked)
+.terraform/
+*.tfstate
+*.tfstate.*
+*.tfvars
+*.tfvars.json
+!example.tfvars
+*.tfplan
+crash.log
+crash.*.log
+
+# Local Spark output
+spark-warehouse/
+metastore_db/
+derby.log
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+
+# Local course material
+source/
