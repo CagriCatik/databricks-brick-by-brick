@@ -59,6 +59,14 @@ flowchart LR
     L2 -- "Feature / exercise verified" --> L3
 ```
 
+!!! tip "Update your Databricks Git Folder from the terminal (zero browser clicks)"
+    After `git push origin main`, you do not need to open the Databricks UI to click **Pull** on your Git Folder. Run one
+    CLI command locally to fast-forward the workspace Git Folder immediately:
+
+    ```bash
+    databricks repos update /Users/<your-email>/databricks-brick-by-brick --branch main
+    ```
+
 ### Which Loop Should Run Which Task?
 
 | Task | Target Loop | Recommended Runtime | Sync Needed? |
